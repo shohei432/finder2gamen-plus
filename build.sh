@@ -10,7 +10,8 @@ PKG="$OUT/Finder2画面プラス"
 APP="$PKG/Finder2画面プラス.app"
 
 rm -rf "$OUT"
-mkdir -p "$APP/Contents/MacOS"
+mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
+cp Resources/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
 
 for arch in arm64 x86_64; do
   swiftc -O -parse-as-library -target "$arch-apple-macosx14.0" \
